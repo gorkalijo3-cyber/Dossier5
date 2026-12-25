@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#17281f"><title>DOSSIER 5</title><meta name="apple-mobile-web-app-title" content="DOSSIER 5"><link rel="icon" href="/favicon.png">
+<link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/apple-touch.png">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+</head><body>
+<header><img class="brand" src="/logo.webp" alt="DOSSIER 5"><div id="score"></div><button data-a="menu">Expediente</button></header>
+<main id="board"></main>
+<footer id="controls"></footer>
+<dialog id="menu"><img class="brand big" src="/logo.webp" alt="DOSSIER 5">
+<p>Clave de la partida: <b id="seed"></b></p>
+<label>Abrir clave (4 letras)<input id="code" maxlength="4" autocapitalize="characters"></label>
+<label>Reloj<select id="timer"><option value="0">Sin límite</option><option value="60">60 s</option><option value="90">90 s</option></select></label>
+<label><span>Sonido</span><input type="checkbox" id="sound" checked></label>
+<label><span>Este móvil es del Jefe (clave visible)</span><input type="checkbox" id="chief"></label>
+<button data-a="load">Abrir clave</button><button data-a="new">Partida nueva</button><button data-a="close">Volver a la mesa</button></dialog>
+<script type="module" src="/src/main.js"></script></body></html>
