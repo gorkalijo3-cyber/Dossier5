@@ -34,3 +34,28 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 #online[open]{width:100vw;max-width:620px;height:100dvh;max-height:100dvh;background:#1d3428;color:#f3ecd8;padding:max(10px,env(safe-area-inset-top)) 8px}
 #online .grid{display:grid;grid-template:repeat(5,minmax(48px,1fr))/repeat(5,minmax(0,1fr));gap:5px;height:55dvh;flex:none;color:#1c1c1c}
 header button{padding:8px;font-size:13px}
+/* Móvil: nada se sale de ancho y queda hueco para el distintivo del alojamiento */
+body{grid-template-columns:minmax(0,1fr);padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+header,footer,#board{min-width:0}
+#score{white-space:nowrap}
+dialog{max-height:calc(100dvh - 150px)}
+#online[open]{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+footer p{line-height:1.3}
+@media(max-width:600px){
+  header{flex-wrap:wrap;row-gap:6px}
+  #score{flex:1 0 calc(100% - 100px);text-align:right;margin:0}
+  header button{flex:1;min-width:0}
+  .brand{height:44px}
+  #board{gap:5px}
+  footer{gap:6px;font-size:14px}
+  #word{width:40%}
+}
+@media(max-width:600px){header button{flex:1 0 28%}.f{font-size:min(calc(128cqw / var(--n)),30cqh,22px)}}
+button.link{background:none;border:0;box-shadow:none;text-decoration:underline;font-size:13px}
+/* Móvil en horizontal y pantallas bajas */
+@media(max-height:520px){
+  body{gap:4px;padding-bottom:calc(52px + env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  .brand{height:30px}header{flex-wrap:nowrap}header button{flex:0 0 auto;padding:4px 8px}#score{flex:1;font-size:17px}
+  #board{gap:4px}footer{gap:4px;font-size:12px}footer p{width:auto}footer button,footer input,footer select{padding:4px 8px}#word{width:120px}
+  dialog{max-height:calc(100dvh - 20px)}
+}
