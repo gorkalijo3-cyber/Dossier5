@@ -32,6 +32,16 @@ function draw({seat,players,g}){
   }
   box.innerHTML=html;
 }
+// Partida de una persona: tú en un puesto y bots en los otros tres.
+export async function solo(seat){
+  if(!navigator.onLine)return alert('El modo con bots necesita internet.');
+  code='';show('Preparando tu partida…');box.querySelectorAll('[data-o]:not([data-o=close])').forEach(e=>e.remove());box.querySelector('#rc').remove();
+  if(!box.open)box.showModal();clearInterval(timer);
+  await call('create');
+  if(!code)return;
+  await call('seat',{seat});await call('start',{bots:'true'});
+  if(box.open)timer=setInterval(()=>code&&!document.hidden&&call('get'),4000);
+}
 function open(){
   if(!box.open)box.showModal();clearInterval(timer);
   if(code)call('join');else show();
