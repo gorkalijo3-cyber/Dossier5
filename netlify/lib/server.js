@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import webpush from 'web-push';
-export const admin=()=>createClient(process.env.VITE_SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY);
+import { cleanUrl } from '../../src/lib/url.js';
+export const admin=()=>createClient(cleanUrl(process.env.VITE_SUPABASE_URL),process.env.SUPABASE_SERVICE_ROLE_KEY);
 export async function push(db,ids,body,url='/'){
   const {VITE_VAPID_PUBLIC_KEY:pub,VAPID_PRIVATE_KEY:priv,VAPID_SUBJECT:sub}=process.env;
   if(!ids.length||!pub||!priv)return;

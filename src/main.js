@@ -2,6 +2,7 @@ import './style.css';
 import './components/online.js';
 import { remind } from './lib/remind.js';
 import { record } from './components/account.js';
+import './components/home.js';
 import * as E from './lib/engine.js';
 import { ART, NAMES } from './lib/art.js';
 import { play } from './lib/audio.js';

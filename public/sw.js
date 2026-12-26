@@ -1,4 +1,4 @@
-const C='d5-v4';
+const C='d5-v5';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(C);
   const html=await (await fetch('/index.html',{cache:'reload'})).text();

@@ -1,4 +1,4 @@
-import { db, esc } from '../lib/supabase.js';
+import { db, esc, explain } from '../lib/supabase.js';
 import { ART } from '../lib/art.js';
 import { enablePush, disablePush, pushOn } from '../lib/push.js';
 import { showAdmin } from './admin.js';
@@ -11,7 +11,7 @@ export async function record(g){
 }
 async function render(){
   box.onclick=null;
-  const close='<button data-u="close">Volver a la mesa</button>';
+  const close=`<button data-u="close">${user?'Volver':'Jugar sin cuenta'}</button>`;
   if(!user){box.innerHTML=`<h1>Credencial de la Agencia</h1><p>${esc(note)}</p>
     <input id="mail" type="email" placeholder="Email" autocomplete="email"><input id="pass" type="password" placeholder="Contraseña (mínimo 6)">
     <button data-u="in">Entrar</button><button data-u="up">Crear cuenta</button><button data-u="google">Entrar con Google</button><button data-u="guest">Jugar como invitado</button>${close}`;return;}
@@ -43,13 +43,13 @@ box.addEventListener('click',async e=>{
   if(a==='out')await disablePush();
   if(a==='out')r=await db.auth.signOut();
   if(a==='save'){localStorage.setItem('cs-team',v('#team'));r=await db.from('profiles').update({alias:v('#alias')||'Agente',avatar:v('#av')}).eq('id',user.id);}
-  note=r?.error?.message||(a==='up'&&!r.data.session?'Revisa tu correo para confirmar la cuenta.':'');
+  note=explain(r?.error?.message)||(a==='up'&&!r.data.session?'Revisa tu correo para confirmar la cuenta.':'');
   if(note&&user)return alert(note);
   user=(await db.auth.getSession()).data.session?.user||null;render();
 });
 if(db){
   document.body.append(box);
-  const b=document.createElement('button');b.textContent='Credencial';
+  const b=document.createElement('button');b.textContent='Credencial';b.id='cred';
   b.onclick=()=>{box.showModal();render();};
   document.querySelector('header').append(b);
   db.auth.onAuthStateChange((_,s)=>{user=s?.user||null;});

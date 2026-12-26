@@ -48,7 +48,7 @@ box.addEventListener('click',e=>{
 });
 if(db){
   document.body.append(box);
-  const b=document.createElement('button');b.textContent='Online';b.onclick=()=>{code='';open();};
+  const b=document.createElement('button');b.textContent='Online';b.id='onbtn';b.onclick=()=>{code='';open();};
   document.querySelector('header').append(b);
   const sala=new URLSearchParams(location.search).get('sala');
   if(sala){code=sala.toUpperCase();open();}

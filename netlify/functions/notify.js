@@ -1,8 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 import webpush from 'web-push';
+import { cleanUrl } from '../../src/lib/url.js';
 export default async req=>{
   if(req.method!=='POST')return new Response('',{status:405});
-  const {VITE_SUPABASE_URL:url,VITE_SUPABASE_ANON_KEY:anon,SUPABASE_SERVICE_ROLE_KEY:secret,
+  const url=cleanUrl(process.env.VITE_SUPABASE_URL);
+  const {VITE_SUPABASE_ANON_KEY:anon,SUPABASE_SERVICE_ROLE_KEY:secret,
     VITE_VAPID_PUBLIC_KEY:pub,VAPID_PRIVATE_KEY:priv,VAPID_SUBJECT:subject}=process.env;
   const user=createClient(url,anon,{global:{headers:{Authorization:req.headers.get('authorization')||''}}});
   const {data:admin}=await user.rpc('is_admin');

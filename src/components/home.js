@@ -1,0 +1,22 @@
+import { db, explain } from '../lib/supabase.js';
+const box=document.createElement('dialog');box.id='home';
+const q=new URLSearchParams(location.search);
+let saved;try{saved=JSON.parse(localStorage.getItem('cs-game'))}catch{}
+box.innerHTML=`<img class="brand big" src="/logo.webp" alt="DOSSIER 5">
+${saved?.log?.length&&!saved.winner?'<button data-h="go">Continuar partida</button>':''}
+<button data-h="new">Partida nueva en este dispositivo</button>
+${db?'<button data-h="online">Jugar online con amigos</button><button data-h="cred">Mi credencial</button>':''}`;
+box.addEventListener('click',e=>{
+  const a=e.target.dataset.h;if(!a)return;
+  if(a==='cred')return document.querySelector('#cred').click();
+  box.close();
+  if(a==='new')document.querySelector('[data-a=new]').click();
+  if(a==='online')document.querySelector('#onbtn').click();
+});
+document.body.append(box);
+if(!q.has('sala')){
+  box.showModal();
+  if(q.has('error_description'))alert(explain(q.get('error_description')));
+  // Sin sesión, se pide crear cuenta o entrar nada más abrir.
+  db?.auth.getSession().then(({data})=>{if(!data.session&&box.open&&navigator.onLine)document.querySelector('#cred').click();});
+}
