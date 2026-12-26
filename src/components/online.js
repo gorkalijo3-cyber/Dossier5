@@ -1,3 +1,4 @@
+import { mustInstall } from '../lib/install.js';
 import { db, esc } from '../lib/supabase.js';
 import { ART, NAMES } from '../lib/art.js';
 const box=document.createElement('dialog');box.id='online';
@@ -51,5 +52,6 @@ if(db){
   const b=document.createElement('button');b.textContent='Online';b.id='onbtn';b.onclick=()=>{code='';open();};
   document.querySelector('header').append(b);
   const sala=new URLSearchParams(location.search).get('sala');
+  if(sala&&mustInstall())code=sala.toUpperCase();else
   if(sala){code=sala.toUpperCase();open();}
 }
