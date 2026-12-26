@@ -1,3 +1,4 @@
+import { mustInstall, installGate } from '../lib/install.js';
 import { db, explain } from '../lib/supabase.js';
 const box=document.createElement('dialog');box.id='home';
 const q=new URLSearchParams(location.search);
@@ -15,9 +16,12 @@ box.addEventListener('click',e=>{
   if(a==='online')document.querySelector('#onbtn').click();
 });
 document.body.append(box);
-if(!q.has('sala')){
+function start(){
+  if(q.has('sala')){if(db)document.querySelector('#onbtn').click();return;}
   box.showModal();
   if(q.has('error_description'))alert(explain(q.get('error_description')));
   // Sin sesión, se pide crear cuenta o entrar nada más abrir.
   db?.auth.getSession().then(({data})=>{if(!data.session&&box.open&&navigator.onLine)document.querySelector('#cred').click();});
 }
+
+if(mustInstall())installGate(start);else if(!q.has('sala'))start();
