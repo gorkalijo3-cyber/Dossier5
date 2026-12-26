@@ -6,6 +6,7 @@ box.innerHTML=`<img class="brand big" src="/logo.webp" alt="DOSSIER 5">
 ${saved?.log?.length&&!saved.winner?'<button data-h="go">Continuar partida</button>':''}
 <button data-h="new">Partida nueva en este dispositivo</button>
 ${db?'<button data-h="online">Jugar online con amigos</button><button data-h="cred">Mi credencial</button>':''}`;
+box.insertAdjacentHTML("beforeend",'<a href="/privacidad.html">Privacidad</a>');
 box.addEventListener('click',e=>{
   const a=e.target.dataset.h;if(!a)return;
   if(a==='cred')return document.querySelector('#cred').click();
