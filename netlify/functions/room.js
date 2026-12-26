@@ -15,7 +15,7 @@ async function ask(prompt){
 // Juega por los puestos vacíos hasta que le toque a una persona.
 async function auto(s){
   const g=s.g;
-  for(let n=0;g&&!g.winner&&n<5&&!humans(s,seatNow(g)).length;n++){
+  for(let n=0;g&&!g.winner&&n<12&&!humans(s,seatNow(g)).length;n++){
     const open=g.cards.filter(c=>!c.open), words=l=>l.map(c=>c.word).join(', ');
     const bots=s.bots&&AI();
     if(!bots&&!teamHas(s,g.turn)){ // equipo sin nadie: destapa un agente suyo por turno
